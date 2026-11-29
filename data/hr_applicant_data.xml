@@ -186,7 +186,7 @@
   </record>
   <record id="action_hr_applicant" model="ir.actions.server">
     <field name="name">HR - Applicant</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[
@@ -197,7 +197,7 @@ if record.custom_reports_priority == 'No':
   </record>
   <record id="action_hr_applicant_2" model="ir.actions.server">
     <field name="name">HR - Applicant 2</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[
@@ -207,7 +207,7 @@ if record.hr_2nd_selection == 'Yes':
   </record>
   <record id="action_hr_validate_recruiter_marks" model="ir.actions.server">
     <field name="name">HR - Validate Recruiter Marks</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[
@@ -218,7 +218,7 @@ if record.interview_marks_3 > 100.00:
   </record>
   <record id="action_hr_validate_line_manager_marks" model="ir.actions.server">
     <field name="name">HR - Validate Line Manager Marks</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[
@@ -229,7 +229,7 @@ if record.interview_marks_1 > 100.00:
   </record>
   <record id="action_hr_validate_leadership_marks" model="ir.actions.server">
     <field name="name">HR - Validate Leadership Marks</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[
@@ -240,7 +240,7 @@ if record.interview_marks_2 > 100.00:
   </record>
   <record id="action_hr_validate_assignment_marks" model="ir.actions.server">
     <field name="name">HR - Validate Assignment Marks</field>
-    <field name="model_id" ref="hr_referral.model_hr_applicant"/>
+    <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
     <field name="state">code</field>
     <field name="usage">base_automation</field>
     <field name="code"><![CDATA[

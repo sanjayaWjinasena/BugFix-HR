@@ -15,9 +15,9 @@ class X_paye_tax(models.Model):
     start_date = fields.Date()
     tag_ids = fields.Many2many(
         comodel_name="paye_tax_tag",
-        relation="x_paye_tax_x_paye_tax_tag_rel",
-        column1="x_paye_tax_id",
-        column2="x_paye_tax_tag_id",
+        relation="paye_tax_tag_ids_rel",
+        column1="paye_tax_id",
+        column2="paye_tax_tag_id",
         string="Tags",
     )
     tax_amount = fields.Float()
