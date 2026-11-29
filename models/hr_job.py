@@ -9,5 +9,5 @@ class HrJob(models.Model):
     link = fields.Html()
     test_document = fields.Binary()
     test_document_filename = fields.Char(
-        string="Filename for x_studio_binary_field_K4eWr"
+        string="Filename for Test Document"
     )

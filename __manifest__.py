@@ -2,7 +2,7 @@
     # upgrade-testing branch: data files below are commented out - this branch installs
     # functions only, no data is seeded.
     "name": "Jinasena : Module : HR",
-    "version": "17.0.0.0.57",
+    "version": "17.0.0.0.58",
     "summary": "Studio-to-Python port for BugFix-HR",
     "author": "Jinasena Agricultural Machinery (Pvt) Ltd.",
     "category": "Human Resources",
@@ -11,7 +11,7 @@
     # a manifest for it, listing it causes install skip.
     # v0.0.24: 3 remaining Studio views (the audit gap).
     #   * views/hr_employee_studio_ported.xml: view 4929 (form, 721b).
-    #     Adds 8 x_studio_ fields to hr.employee form. All fields
+    #     Adds 8 Studio fields to hr.employee form. All fields
     #     pre-existing in models/hr_employee.py.
     #   * views/hr_expense_studio_ported.xml: view 4949 (form, 1185b).
     #     Attribute-only overrides on 5 base hr.expense fields. Zero
@@ -110,7 +110,7 @@
     #   * models/hr_applicant.py: 3 new store=False computed booleans
     #     (cu_line_manager, cu_leadership, cu_recruiter)
     #     each with @api.depends on the corresponding M2O role field.
-    #     Compute logic: rec.cu_X = (rec.x_studio_X_name == env.user).
+    #     Compute logic: rec.cu_X = (rec.X_name == env.user).
     #     Re-evaluates per user session (env.user changes).
     #   * views/hr_contract_studio_ported.xml: view 4930 (form extension,
     #     785b). 12 fields into 3 groups (identity/payroll/benefits).
@@ -122,7 +122,7 @@
     #   * hr_contract (view 4930 inherits hr_contract.hr_contract_view_form)
     #   * hr_attendance (v0.0.14 shipped hr.attendance fields without this
     #     dep - retroactively added for fresh-install correctness).
-    # v0.0.16: hr.contract port - all 21 x_studio_ fields, no view/actions.
+    # v0.0.16: hr.contract port - all 21 Studio fields, no view/actions.
     # See models/hr_contract.py. Fields split:
     #   * 3 Char identity: initial, surname, occupation_grade
     #   * 7 Monetary compensation: ex_gratia, gbud_a,
@@ -135,7 +135,7 @@
     #     paye_tax_amount (depends=wage,structure_type_id,employee_id).
     #     Real compute logic (OT from attendance, PAYE from wage/structure)
     #     needs follow-up.
-    #   * 8 "New Related Field" placeholders (x_studio_related_field_XXXXX):
+    #   * 8 "New Related Field" placeholders (related_field_XXXXX):
     #     Studio artifacts with no `related=` configured. Shipped verbatim
     #     as plain Char/M2O/Integer for data-copy fidelity.
     # NOT shipped this version:
@@ -143,7 +143,7 @@
     #   * 5 server actions: Create Salary Attachment (interactive),
     #     Index contract(s) (interactive), Signature request (interactive),
     #     Generate Missing Work Entries (cron), HR Contract update state (cron).
-    # v0.0.15: hr.applicant port - 12 of 15 x_studio_ fields.
+    # v0.0.15: hr.applicant port - 12 of 15 Studio fields.
     # See models/hr_applicant.py. Fields shipped:
     #   * 3 selections: custom_reports_priority (Line Manager),
     #     hr_2nd_selection (Leadership), appreciation
@@ -154,7 +154,7 @@
     #   * 4 M2O approver roles: recruiter (res.users),
     #     line_manager_name, leadership_name,
     #     hr_responsible (hr.employee)
-    # DEFERRED: 3 x_studio_cu_* current-user permission booleans and
+    # DEFERRED: 3 cu_* current-user permission booleans and
     # view 5550 (uses those booleans as readonly gates). Need to write
     # a proper compute method matching current user against the M2O
     # role fields. Documented inline in models/hr_applicant.py.
@@ -162,7 +162,7 @@
     # (mix of automations + interactive + cron - Digitize document, OCR
     # validation, Refuse, Request Signature, Send Email, plus 6
     # base_automation validators). Port in follow-up versions.
-    # v0.0.14: hr.attendance port - 7 x_studio_ fields, 0 views.
+    # v0.0.14: hr.attendance port - 7 Studio fields, 0 views.
     # See models/hr_attendance.py. All fields declared from Clear-DB scout:
     #   * check_in_auto     (Boolean, copy=True)
     #   * check_out_auto    (Boolean, copy=True)
