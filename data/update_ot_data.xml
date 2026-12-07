@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_update_ot_jin_company_id_in_update_ot" model="ir.actions.server">
+    <field name="name">JIN - Company Id in Update OT</field>
+    <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+    <field name="state">code</field>
+    <field name="code"><![CDATA[company_id = env.context.get('allowed_company_ids', [env.user.company_id.id])[0]
+company = env['res.company'].browse(company_id)
+
+record['accounting_company_id'] = company.id]]></field>
+    <field name="usage">base_automation</field>
+    <field name="binding_view_types">list,form</field>
+  </record>
+  <record id="action_update_ot_update_ot_seq_no" model="ir.actions.server">
+    <field name="name">Update OT Seq.No</field>
+    <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+    <field name="state">code</field>
+    <field name="code"><![CDATA[#record['name'] = env['ir.sequence'].next_by_code('purchase.request.seq')
+seq = env['ir.sequence'].next_by_code('ot.update.seq')
+record.write({'name': seq})
+
+
+
+
+
+
+]]></field>
+    <field name="usage">base_automation</field>
+    <field name="binding_view_types">list,form</field>
+  </record>
+    <record id="action_update_ot_seq_no" model="ir.actions.server">
+      <field name="name">Update OT Seq.No</field>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="state">code</field>
+      <field name="usage">base_automation</field>
+      <field name="code"><![CDATA[
+#record['name'] = env['ir.sequence'].next_by_code('purchase.request.seq')
+seq = env['ir.sequence'].next_by_code('ot.update.seq')
+record.write({'name': seq})
+
+
+
+
+
+
+
+      ]]></field>
+    </record>
+    <record id="automation_update_ot_seq_no" model="base.automation">
+      <field name="name">JIN-Update OT Seq.No</field>
+      <field name="active" eval="True"/>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="trigger">on_create_or_write</field>
+      <field name="action_server_ids" eval="[(6, 0, [ref('BugFix-HR.action_update_ot_seq_no')])]"/>
+    </record>
+    <record id="action_update_ot_2" model="ir.actions.server">
+      <field name="name">Update OT</field>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="state">code</field>
+      <field name="usage">base_automation</field>
+      <field name="code"><![CDATA[
+if record.as_on_date:
+
+  company_id = env.context.get('allowed_company_ids', [env.user.company_id.id])[0]
+
+  company = env['res.company'].browse(company_id)
+
+  
+
+  temp_rec_1 = env['update_ot_line_7eea7'].search([('update_ot_id', '=', record._origin.id)])
+
+  if temp_rec_1:
+
+    for del_temp_rec_1 in temp_rec_1:
+
+      del_temp_rec_1.unlink()
+
+  
+
+  target_date = record.as_on_date
+
+  target_date = target_date.strftime('%Y-%m-%d')
+
+  date_start = f'{target_date} 00:00:00'
+
+  date_end = f'{target_date} 23:59:59'
+
+  
+
+  attendance = env['hr.attendance'].search([('check_in', '>=', date_start),('check_in', '<=', date_end),('check_out', '=', False),('ot_approved', '=', False),('accounting_company_id', '=', company.id)])
+
+  for attdns in attendance:
+
+    create_estimated_sub_model = env['update_ot_line_7eea7'].create({'update_ot_id':record.id,'name':record.name,'employee_id':attdns.employee_id.id,'check_in':attdns.check_in,'check_out':attdns.check_out,'attendance_id':attdns.id})
+
+    
+      ]]></field>
+    </record>
+    <record id="automation_update_ot" model="base.automation">
+      <field name="name">Update OT</field>
+      <field name="active" eval="True"/>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="trigger">on_create_or_write</field>
+      <field name="action_server_ids" eval="[(6, 0, [ref('BugFix-HR.action_update_ot_2')])]"/>
+    </record>
+    <record id="action_jin_company_id_in_update_ot" model="ir.actions.server">
+      <field name="name">JIN - Company Id in Update OT</field>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="state">code</field>
+      <field name="usage">base_automation</field>
+      <field name="code"><![CDATA[
+company_id = env.context.get('allowed_company_ids', [env.user.company_id.id])[0]
+company = env['res.company'].browse(company_id)
+
+record['accounting_company_id'] = company.id
+      ]]></field>
+    </record>
+    <record id="automation_jin_company_id_in_update_ot" model="base.automation">
+      <field name="name">JIN - Company Id in Update OT</field>
+      <field name="active" eval="True"/>
+      <field name="model_id" search="[('model', '=', 'update_ot')]"/>
+      <field name="trigger">on_create_or_write</field>
+      <field name="action_server_ids" eval="[(6, 0, [ref('BugFix-HR.action_jin_company_id_in_update_ot')])]"/>
+    </record>
+  <record id="action_update_ot_seq_no" model="ir.actions.server">
+    <field name="name">Update OT Seq.No</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">base_automation</field>
+    <field name="code"><![CDATA[
+#record['name'] = env['ir.sequence'].next_by_code('purchase.request.seq')
+seq = env['ir.sequence'].next_by_code('ot.update.seq')
+record.write({'name': seq})
+
+
+
+
+
+
+
+    ]]></field>
+  </record>
+  <record id="action_update_ot_2" model="ir.actions.server">
+    <field name="name">Update OT</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">base_automation</field>
+    <field name="code"><![CDATA[
+if record.as_on_date:
+
+  company_id = env.context.get('allowed_company_ids', [env.user.company_id.id])[0]
+
+  company = env['res.company'].browse(company_id)
+
+  
+
+  temp_rec_1 = env['update_ot_line_7eea7'].search([('update_ot_id', '=', record._origin.id)])
+
+  if temp_rec_1:
+
+    for del_temp_rec_1 in temp_rec_1:
+
+      del_temp_rec_1.unlink()
+
+  
+
+  target_date = record.as_on_date
+
+  target_date = target_date.strftime('%Y-%m-%d')
+
+  date_start = f'{target_date} 00:00:00'
+
+  date_end = f'{target_date} 23:59:59'
+
+  
+
+  attendance = env['hr.attendance'].search([('check_in', '>=', date_start),('check_in', '<=', date_end),('check_out', '=', False),('ot_approved', '=', False),('accounting_company_id', '=', company.id)])
+
+  for attdns in attendance:
+
+    create_estimated_sub_model = env['update_ot_line_7eea7'].create({'update_ot_id':record.id,'name':record.name,'employee_id':attdns.employee_id.id,'check_in':attdns.check_in,'check_out':attdns.check_out,'attendance_id':attdns.id})
+
+    
+    ]]></field>
+  </record>
+  <record id="action_update_ot_update_all" model="ir.actions.server">
+    <field name="name">Update OT - Update All</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[
+if record.id:
+  if record.update_ot_line_ids_d5449:
+    for lines in record.update_ot_line_ids_d5449:
+      lines.write({'approve_ot': True}) 
+  else:
+    raise UserError('There are no employee records to update.')
+  
+  
+    
+
+
+
+    ]]></field>
+  </record>
+  <record id="action_update_ot_clear_all" model="ir.actions.server">
+    <field name="name">Update OT - Clear All</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">ir_actions_server</field>
+    <field name="code"><![CDATA[
+if record.id:
+  if record.update_ot_line_ids_d5449:
+    for lines in record.update_ot_line_ids_d5449:
+      lines.write({'approve_ot': False}) 
+  else:
+    raise UserError('There are no employee records to clear.')
+  
+  
+    
+
+
+
+    ]]></field>
+  </record>
+  <record id="action_update_ot_3" model="ir.actions.server">
+    <field name="name">Update OT</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">ir_cron</field>
+    <field name="code"><![CDATA[
+target_date = datetime.date.today()
+
+target_date = target_date.strftime('%Y-%m-%d')
+
+date_start = f'{target_date} 00:00:00'
+
+date_end = f'{target_date} 23:59:59'
+
+#check_out = f'{target_date} 11:00:00'
+
+#check_in = f'{target_date} 11:00:01'
+
+check_out = f'{target_date} 01:00:00'
+
+check_in = f'{target_date} 01:00:01'
+
+
+
+update_ot = env['update_ot'].search([('create_date', '>=', date_start),('create_date', '<=', date_end)],order='id desc',limit=1)
+
+if update_ot:
+
+  update_ot_lines = env['update_ot_line_7eea7'].search([('update_ot_id', '=', update_ot.id),('approve_ot', '=', True)])
+
+  for lines in update_ot_lines:
+
+    attendance = env['hr.attendance'].search([('id', '=', lines.attendance_id.id)],limit=1)
+
+    if attendance:
+
+      attendance.write({'ot_approved':True, 'ot_approved_by':lines.create_uid.id, 'check_out':check_out}) 
+
+      attendance_new_line = env['hr.attendance'].create({'employee_id':attendance.employee_id.id,'check_in':check_in,'ot_entry':True})
+
+  
+
+  update_ot.unlink()
+
+      
+
+
+
+    
+
+    
+
+  
+
+      
+
+      
+    ]]></field>
+  </record>
+  <record id="server_action_2565_update_ot_test" model="ir.actions.server">
+    <field name="name">Update OT - Test</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">ir_cron</field>
+    <field name="code"><![CDATA[
+target_date = datetime.datetime.now()
+
+target_date = target_date.strftime('%Y-%m-%d')
+
+date_start = f'{target_date} 00:00:00'
+
+date_end = f'{target_date} 23:59:59'
+
+#check_out = f'{target_date} 11:00:00'
+
+#check_in = f'{target_date} 11:00:01'
+
+check_out = f'{target_date} 07:00:00'
+
+check_in = f'{target_date} 06:00:01'
+
+
+
+test_time = datetime.datetime.now()
+
+attendance = env['hr.attendance'].search([('ot_entry', '=', True)],limit=1)
+
+if attendance:
+
+  time_dif = (test_time - attendance.check_in)
+
+  difference_in_hours = time_dif.total_seconds() / 3600
+
+  if difference_in_hours > 1.00:
+
+    raise UserError(difference_in_hours)
+
+
+
+update_ot = env['update_ot'].search([('create_date', '>=', date_start),('create_date', '<=', date_end)],order='id desc',limit=1)
+
+if update_ot:
+
+  update_ot_lines = env['update_ot_line_7eea7'].search([('update_ot_id', '=', update_ot.id),('approve_ot', '=', True)])
+
+  for lines in update_ot_lines:
+
+    attendance = env['hr.attendance'].search([('id', '=', lines.attendance_id.id)],limit=1)
+
+    if attendance:
+
+      attendance.write({'ot_approved':True, 'ot_approved_by':lines.create_uid.id, 'check_out':check_out}) 
+
+      attendance_new_line = env['hr.attendance'].create({'employee_id':attendance.employee_id.id,'check_in':check_in,'ot_entry':True})
+
+  
+
+  update_ot.unlink()
+
+      
+
+
+
+    
+
+    
+
+  
+
+      
+
+      
+    ]]></field>
+  </record>
+  <record id="action_jin_company_id_in_update_ot" model="ir.actions.server">
+    <field name="name">JIN - Company Id in Update OT</field>
+    <field name="model_id" ref="BugFix-HR.model_update_ot"/>
+    <field name="state">code</field>
+    <field name="usage">base_automation</field>
+    <field name="code"><![CDATA[
+company_id = env.context.get('allowed_company_ids', [env.user.company_id.id])[0]
+company = env['res.company'].browse(company_id)
+
+record['accounting_company_id'] = company.id
+    ]]></field>
+  </record>
+    <data noupdate="1">
+    <record id="default_update_ot_active" model="ir.default">
+      <field name="field_id" ref="BugFix-HR.field_update_ot__active"/>
+      <field name="json_value">true</field>
+    </record>
+    <record id="default_update_ot_sequence" model="ir.default">
+      <field name="field_id" ref="BugFix-HR.field_update_ot__sequence"/>
+      <field name="json_value">10</field>
+    </record>
+    </data>
+</odoo>

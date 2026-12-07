@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_job_form_inherit" model="ir.ui.view">
+      <field name="name">Odoo Studio: hr.job.form customization</field>
+      <field name="model">hr.job</field>
+      <field name="type">form</field>
+      <field name="priority">160</field>
+      <field name="inherit_id" ref="hr.view_hr_job_form"/>
+      <field name="mode">extension</field>
+      <field name="arch" type="xml">
+        <data>
+  <xpath expr="//field[@name='no_of_recruitment']" position="after">
+    <field name="line_manager_name" string="Line Manager Name"/>
+    <field name="leadership_name" string="Leadership Name"/>
+    <!-- sentinel: hr_recruitment's interviewer_ids domain needs allowed_user_ids in the form; production copies carry an older hr_recruitment form without it, so re-validating this view fails there. Invisible, harmless where present. -->
+    <field name="allowed_user_ids" invisible="1"/>
+  </xpath>
+  <!-- STRIPPED xpath user_id: not on ported parent view -->
+</data>
+      </field>
+    </record>
+</odoo>
