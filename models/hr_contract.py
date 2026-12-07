@@ -88,20 +88,20 @@ class HrContract(models.Model):
     # for stored variants, always empty for unstored. Preserved for
     # data-copy fidelity from Clear-DB.
     related_field_Dj7xv = fields.Many2one(
-        "account.journal", string="New Related Field", store=False, ondelete="set null"
+        "account.journal", string="New Related Field (Dj7xv)", store=False, ondelete="set null"
     )
-    related_field_Q8TCb = fields.Char(string="New Related Field")
-    related_field_SFy8j = fields.Integer(string="New Related Field")
-    related_field_a17Kz = fields.Char(string="New Related Field")
+    related_field_Q8TCb = fields.Char(string="New Related Field (Q8TCb)")
+    related_field_SFy8j = fields.Integer(string="New Related Field (SFy8j)")
+    related_field_a17Kz = fields.Char(string="New Related Field (a17Kz)")
     related_field_hYOxU = fields.Char(
         string="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
     )
     related_field_l45bF = fields.Char(
-        string="New Related Field", store=False, readonly=True
+        string="New Related Field (l45bF)", store=False, readonly=True
     )
     related_field_rE5UU = fields.Char(
-        string="New Related Field", store=False, readonly=True
+        string="New Related Field (rE5UU)", store=False, readonly=True
     )
     related_field_w5zlV = fields.Char(
-        string="New Related Field", store=False, readonly=True
+        string="New Related Field (w5zlV)", store=False, readonly=True
     )
