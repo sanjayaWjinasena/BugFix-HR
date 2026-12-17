@@ -10,4 +10,7 @@ class HrAttendance(models.Model):
     ot_approved = fields.Boolean(string="OT Approved", copy=True)
     ot_approved_by = fields.Many2one("res.users", string="OT Approved By", copy=True)
     ot_entry = fields.Boolean(string="OT Entry", copy=True)
-    over_time = fields.Float(store=False, readonly=True)
+    # as Studio's x_studio_over_time: the employee's OT hours of the month
+    over_time = fields.Float(
+        related="employee_id.ot_month", string="Over Time", readonly=True
+    )
