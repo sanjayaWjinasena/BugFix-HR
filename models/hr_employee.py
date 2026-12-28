@@ -7,6 +7,7 @@ class HrEmployee(models.Model):
     employee_rate = fields.Float()
     epf_no = fields.Char(string="EPF No")
     etf_no = fields.Char(string="ETF No")
+    tin = fields.Char(string="TIN", help="Taxpayer Identification Number")
     occupation_code = fields.Char()
     ot_hours = fields.Float(string="OT Hours", readonly=True, store=False)
     ot_hours_month_display = fields.Char(string="New Text")
