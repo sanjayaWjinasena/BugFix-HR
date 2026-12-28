@@ -11,11 +11,6 @@
                 <xpath expr="//field[@name='emergency_phone']" position="after">
                     <field name="purpose_code" string="Purpose Code"/>
                 </xpath>
-                <xpath expr="//page[@name='hr_settings']//field[@name='registration_number']" position="after">
-                    <field name="epf_no" string="EPF No"/>
-                    <field name="etf_no" string="ETF No"/>
-                    <field name="tin"/>
-                </xpath>
                 <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='hr_settings']/group[1]/group[@name='active_group']/field[@name='user_id']" position="after">
                     <field name="occupation_code"/>
                     <field name="ot_hours" string="OT Hours" widget="float_time"/>
@@ -24,6 +19,23 @@
                     <field name="employee_rate" string="Employee Rate"/>
                 </xpath>
             </data>
+        </field>
+    </record>
+    <!-- EPF No / ETF No / TIN in HR Settings > Payroll. A separate view with priority
+         110: the Payroll group and registration_number come from
+         hr_payroll.payroll_hr_employee_view_form (priority 100), which is applied
+         after the Studio view above (priority 99). -->
+    <record id="view_hr_employee_form_payroll_ids" model="ir.ui.view">
+        <field name="name">hr.employee.form: EPF / ETF / TIN in Payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">110</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="registration_number" position="after">
+                <field name="epf_no" string="EPF No"/>
+                <field name="etf_no" string="ETF No"/>
+                <field name="tin"/>
+            </field>
         </field>
     </record>
     <record id="view_hr_employee_tree_inherit" model="ir.ui.view">
